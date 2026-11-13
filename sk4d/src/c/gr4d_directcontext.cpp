@@ -63,6 +63,10 @@ void gr4d_directcontext_get_resource_cache_usage(const gr_directcontext_t* self,
     SK4D_ONLY_GPU(AsGrDirectContext(self)->getResourceCacheUsage(resources, resources_bytes);)
 }
 
+bool gr4d_directcontext_has_new_vk_pipeline_cache_data(const gr_directcontext_t* self) {
+    return SK4D_ONLY_GPU(AsGrDirectContext(self)->hasNewVkPipelineCacheData(), false);
+}
+
 bool gr4d_directcontext_is_abandoned(gr_directcontext_t* self) {
     return SK4D_ONLY_GPU(AsGrDirectContext(self)->abandoned(), false);
 }
@@ -86,6 +90,10 @@ void gr4d_directcontext_perform_deferred_cleanup(gr_directcontext_t* self, int64
     SK4D_ONLY_GPU(AsGrDirectContext(self)->performDeferredCleanup(std::chrono::milliseconds(milliseconds));)
 }
 
+bool gr4d_directcontext_precompile_shader(gr_directcontext_t* self, const void* key_data, size_t key_size, const void* data, size_t size) {
+    return SK4D_ONLY_GPU(AsGrDirectContext(self)->precompileShader(*SkData::MakeWithoutCopy(key_data, key_size), *SkData::MakeWithoutCopy(data, size)), false);
+}
+
 void gr4d_directcontext_purge_unlocked_resources(gr_directcontext_t* self, bool scratch_resources_only) {
     SK4D_ONLY_GPU(AsGrDirectContext(self)->purgeUnlockedResources((scratch_resources_only) ? GrPurgeResourceOptions::kScratchResourcesOnly : GrPurgeResourceOptions::kAllResources);)
 }
@@ -104,6 +112,10 @@ void gr4d_directcontext_reset_context(gr_directcontext_t* self) {
 
 void gr4d_directcontext_set_resource_cache_limit(gr_directcontext_t* self, size_t value) {
     SK4D_ONLY_GPU(AsGrDirectContext(self)->setResourceCacheLimit(value);)
+}
+
+void gr4d_directcontext_store_vk_pipeline_cache_data(gr_directcontext_t* self, size_t max_size) {
+    SK4D_ONLY_GPU(AsGrDirectContext(self)->storeVkPipelineCacheData(max_size);)
 }
 
 bool gr4d_directcontext_submit(gr_directcontext_t* self, bool sync_cpu) {

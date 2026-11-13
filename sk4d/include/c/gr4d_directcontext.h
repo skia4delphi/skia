@@ -26,16 +26,19 @@ SK4D_API gr_backendapi_t gr4d_directcontext_get_backend_api(const gr_directconte
 SK4D_API int32_t gr4d_directcontext_get_max_surface_sample_count_for_color_type(const gr_directcontext_t* self, sk_colortype_t color_type);
 SK4D_API size_t gr4d_directcontext_get_resource_cache_limit(const gr_directcontext_t* self);
 SK4D_API void gr4d_directcontext_get_resource_cache_usage(const gr_directcontext_t* self, /*out*/ int32_t* resources, /*out*/ size_t* resources_bytes);
+SK4D_API bool gr4d_directcontext_has_new_vk_pipeline_cache_data(const gr_directcontext_t* self);
 SK4D_API bool gr4d_directcontext_is_abandoned(gr_directcontext_t* self);
 SK4D_API gr_directcontext_t* gr4d_directcontext_make_gl(const gr_gl_interface_t* gl_interface, const gr_contextoptions_t* options);
 SK4D_API gr_directcontext_t* gr4d_directcontext_make_metal(const gr_mtl_backendcontext_t* backend_context, const gr_contextoptions_t* options);
 SK4D_API gr_directcontext_t* gr4d_directcontext_make_vulkan(const gr_vk_backendcontext_t* backend_context, const gr_contextoptions_t* options);
 SK4D_API void gr4d_directcontext_perform_deferred_cleanup(gr_directcontext_t* self, int64_t milliseconds);
+SK4D_API bool gr4d_directcontext_precompile_shader(gr_directcontext_t* self, const void* key_data, size_t key_size, const void* data, size_t size);
 SK4D_API void gr4d_directcontext_purge_unlocked_resources(gr_directcontext_t* self, bool scratch_resources_only);
 SK4D_API void gr4d_directcontext_purge_unlocked_resources2(gr_directcontext_t* self, size_t bytes_to_purge, bool prefer_scratch_resources);
 SK4D_API void gr4d_directcontext_release_resources_and_abandon_context(gr_directcontext_t* self);
 SK4D_API void gr4d_directcontext_reset_context(gr_directcontext_t* self);
 SK4D_API void gr4d_directcontext_set_resource_cache_limit(gr_directcontext_t* self, size_t value);
+SK4D_API void gr4d_directcontext_store_vk_pipeline_cache_data(gr_directcontext_t* self, size_t max_size);
 SK4D_API bool gr4d_directcontext_submit(gr_directcontext_t* self, bool sync_cpu);
 
 SK4D_C_PLUS_PLUS_END_GUARD
