@@ -8,7 +8,6 @@
 
 #include "modules/skunicode/include/sk4d_unicode.h"
 #include "modules/skunicode/src/sk4d_unicode_mapping.h"
-#include "src/core/SkUTF.h"
 
 sk_unicode_t* sk4d_unicode_create(void) {
     return ToUnicode(Sk4DComp::UnicodeMake().release());
@@ -19,26 +18,9 @@ void sk4d_unicode_destroy(sk_unicode_t* self) {
 }
 
 void sk4d_unicode_for_each_bidi_region(sk_unicode_t* self, const uint16_t utf16_text[], int32_t utf16_units, sk_direction_t direction, sk_unicode_bidi_region_proc proc, void* context) {
-    auto iter = AsUnicode(self)->makeBidiIterator(utf16_text, utf16_units, AsDirection(direction));
-    const uint16_t* start16 = utf16_text;
-    const uint16_t* end16 = utf16_text + utf16_units;
-    SkBidiIterator::Level current_level = 0;
-
-    SkBidiIterator::Position pos16 = 0;
-    while (pos16 <= iter->getLength()) {
-        auto level = iter->getLevelAt(pos16);
-        if (pos16 == 0) {
-            current_level = level;
-        } else if (level != current_level) {
-            proc(pos16, start16 - utf16_text, current_level, context);
-            current_level = level;
-        }
-        if (start16 == end16) {
-            break;
-        }
-        SkUnichar unichar = SkUTF::NextUTF16(&start16, end16);
-        pos16 += SkUTF::ToUTF16(unichar);
-    }
+    AsUnicode(self)->forEachBidiRegion(utf16_text, utf16_units, AsDirection(direction), [proc, context](SkBidiIterator::Position start, SkBidiIterator::Position end, SkBidiIterator::Level level) {
+        proc(start, end, level, context);
+    });
 }
 
 void sk4d_unicode_for_each_break(sk_unicode_t* self, const char16_t utf16_text[], int32_t utf16_units, sk_breaktype_t type, sk_unicode_break_proc proc, void* context) {
